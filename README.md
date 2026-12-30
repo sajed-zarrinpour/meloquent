@@ -6,6 +6,21 @@ Microservice toolkit for Elloqeunt
 
 This package provides a framework to use non persistant models (models whose data is coming from an external api) with the same functionality and syntax as laravel native models. It provides an easy way to access data through relations, and provides a clean framework to access/mutate data through api calls, while keeping core functionalities like notification broadcasting and relations.
 
+### Project goals
+
+Meloquent aims to help Laravel applications use data owned by another service alongside local Eloquent data, without making the application's database a second source of truth for that remote data.
+
+The project direction is to:
+
+- Provide a familiar, deliberately scoped model interface for service-owned data, while keeping the owning service authoritative.
+- Make relationships between remote models and local Eloquent models explicit and usable without copying remote records into local tables.
+- Let applications opt into and configure caching for remote data.
+- Offer optional integration policies for remote calls, such as token management, rate limiting, and circuit breaking.
+- Explore reliable asynchronous integration patterns, including an outbox, as a separate or optional capability.
+- Make remote calls and their failure behavior predictable, rather than promising complete equivalence with database-backed Eloquent.
+
+These are project goals; not all of them are implemented in the current release.
+
 ### Installation 
 
 Install the package using Composer:
